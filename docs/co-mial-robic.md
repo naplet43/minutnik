@@ -33,3 +33,13 @@
 - Czy zmiana liczby w polu „Praca (min)” lub „Przerwa (min)” podczas pauzy ma zmienić już rozpoczętą sesję, czy dopiero kolejną?
 - Co ma się stać po zakończeniu przerwy — czy kolejna praca ma ruszać automatycznie, czy czekać na kliknięcie „Start”?
 - Czy w polach długości powinny być akceptowane ułamki z kropką (`25.5`), czy wyłącznie z przecinkiem (`25,5`)?
+
+## Porównanie z siedmioma zasadami z lekcji 3a
+
+- **Ile zasad udało się odtworzyć z pamięci i z klikania aplikacji:** **5 w całości i 1 w połowie (razem 5,5 z 7)**. W pełni odtworzyłem zasady 1–5 (praca 25 min / przerwa 5 min do zmiany w oknie, jeden przycisk start/pauza i drugi reset, widoczny licznik skończonych cykli, automatyczny start przerwy po pracy, format `mm:ss`) oraz pierwszą połowę zasady 6 (interfejs po polsku).
+- **Czego zabrakło w pierwszym zapisie (i dlaczego):** zabrakło drugiej połowy zasady 6 (*nazwy w kodzie po angielsku*) oraz całej zasady 7 (*żadnych dodatkowych bibliotek*), ponieważ obie dotyczą wyłącznie kodu i pliku `.csproj`, więc nie da się ich zauważyć przez samo uruchamianie i klikanie okna.
+- **Co program robi w sytuacjach, o których żadna z siedmiu zasad nie mówiła:**
+  - Po kliknięciu **Reset** w środku przerwy zegar zatrzymuje się, faza wraca do „Praca”, a czas wraca do długości pracy, ale **licznik `_completedCycles` i lista historii `_history` zostają nietknięte**.
+  - Po zakończeniu fazy przerwy program **samoczynnie przechodzi z powrotem do fazy pracy i odlicza dalej** bez czekania na kliknięcie „Start”.
+  - Po kliknięciu **Pauza** napis na przycisku zmienia się na „Wznów” zamiast pozostać „Start”.
+  - Wpisanie wartości ułamkowej z przecinkiem (`25,5`) działa (`25:30`), natomiast z kropką (`25.5`) albo wartości ujemnej/pustej blokuje start i pokazuje czerwony komunikat błędu w `StatusText`.
